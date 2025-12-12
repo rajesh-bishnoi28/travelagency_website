@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support | Bishnoi Travels</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <style>
+    :root {
+      --christmas-red: #C41E3A;
+      --pine-green: #165B33;
+      --snow-white: #ffffff;
+      --gold: #FFD700;
+      --bg-color: #F0F4F8;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@300;400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: #333;
+    }
+
+    h1,
+    h2 {
+      font-family: 'Mountains of Christmas', cursive;
+    }
+
+    nav {
+      background: var(--christmas-red);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .login-btn {
+      background: var(--pine-green);
+      color: white;
+      border: 2px solid var(--gold);
+      padding: 8px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #114626;
+      transform: scale(1.05);
+    }
+
+    .taskbar {
+      background: var(--pine-green);
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .taskbar a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 500;
+    }
+
+    .taskbar a:hover {
+      background: var(--christmas-red);
+      padding-left: 30px;
+    }
+
+    .taskbar a:last-child {
+      border-right: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .support-section {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 30px;
+    }
+
+    .support-section h2 {
+      color: var(--pine-green);
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .support-card {
+      background: var(--bg-color);
+      padding: 25px;
+      border-radius: 10px;
+      border-left: 4px solid var(--christmas-red);
+    }
+
+    .support-card i {
+      font-size: 2rem;
+      color: var(--pine-green);
+      margin-bottom: 15px;
+    }
+
+    .support-card h4 {
+      color: var(--pine-green);
+      margin-bottom: 10px;
+    }
+
+    .contact-form {
+      background: var(--bg-color);
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--pine-green);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      background: var(--christmas-red);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: var(--pine-green);
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo"><i class="fas fa-tree"></i> Bishnoi Travels</div>
+    <!-- Auth injected here -->
+  </nav>
+
+  <div class="taskbar">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+  </div>
+
+  <div class="container">
+    <div class="support-section">
+      <h2>Customer Support</h2>
+      <p style="color: #555; line-height: 1.8;">We're here to help! Choose your preferred way to get in touch with our
+        support team. We aim to respond to all inquiries within 24 hours.</p>
+    </div>
+
+    <div class="support-section">
+      <h2>Support Channels</h2>
+      <div class="support-grid">
+        <div class="support-card">
+          <i class="fas fa-phone"></i>
+          <h4>Call Us</h4>
+          <p>9571553254<br>Available 24/7</p>
+        </div>
+        <div class="support-card">
+          <i class="fas fa-envelope"></i>
+          <h4>Email Support</h4>
+          <p>support@bishnoitravel.in<br>Response in 24 hours</p>
+        </div>
+        <div class="support-card">
+          <i class="fas fa-comments"></i>
+          <h4>Live Chat</h4>
+          <p>Chat with us instantly<br>9 AM - 10 PM EST</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="support-section">
+      <h2>Send us a Message</h2>
+      <form class="contact-form">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Issue Category</label>
+          <input type="text" placeholder="Booking, Payment, Account, etc." required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Please describe your issue..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+  <script src="assets/js/auth.js"></script>
+</body>
+
+</html>

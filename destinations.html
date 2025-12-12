@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Destinations | Bishnoi Travels</title>
+	<link rel="stylesheet" href="assets/css/styles.css">
+	<link rel="stylesheet" href="assets/css/auth.css">
+</head>
+
+<body>
+	<!-- Green Navbar Only -->
+	<nav class="navbar-green">
+		<div class="navbar-container">
+			<span class="navbar-logo">🏠 Bishnoi Travels</span>
+			<ul class="nav-menu">
+				<li><a href="index.html" class="nav-link">Home</a></li>
+				<li><a href="destinations.html" class="nav-link active">Destinations</a></li>
+				<li><a href="about.html" class="nav-link">About</a></li>
+				<li><a href="support.html" class="nav-link">Support</a></li>
+				<li><a href="contact.html" class="nav-link">Contact</a></li>
+				<li><a href="faq.html" class="nav-link">FAQ</a></li>
+				<!-- Auth injected via auth.js -->
+			</ul>
+		</div>
+	</nav>
+
+	<div class="container" id="mainContent">
+		<header>
+			<h1>Travel Destinations</h1>
+			<p>Explore over 200+ curated destinations with stunning views and sights.</p>
+		</header>
+
+		<div class="search-row">
+			<input id="searchInput" type="search"
+				placeholder="Search by city, country, or keyword (e.g. 'Paris', 'Beach', 'Mountain')" autofocus />
+			<select id="filterType">
+				<option value="">All Types</option>
+				<option value="city">City</option>
+				<option value="island">Island</option>
+				<option value="landmark">Landmark</option>
+				<option value="national_park">National Park</option>
+				<option value="region">Region</option>
+				<option value="resort">Resort</option>
+				<option value="beach">Beach</option>
+			</select>
+		</div>
+
+		<div class="meta">
+			<span id="resultCount">Loading...</span>
+		</div>
+
+		<ul id="results" class="results"></ul>
+
+		<div class="load-more-row">
+			<button id="loadMoreBtn">Load more</button>
+		</div>
+	</div>
+
+	<script src="assets/js/destinations.js"></script>
+	<script src="assets/js/auth.js"></script>
+	<script>
+		(function () {
+			const searchInput = document.getElementById('searchInput');
+			const resultsEl = document.getElementById('results');
+			const resultCount = document.getElementById('resultCount');
+			const loadMoreBtn = document.getElementById('loadMoreBtn');
+			const filterType = document.getElementById('filterType');
+
+			let filtered = [];
+			let visible = 0;
+			const PAGE = 15; // Show fewer larger cards initially for better load feel
+
+			// Fallback generic images for types
+			const GENERIC_IMAGES = {
+				city: [
+					'https://images.unsplash.com/photo-1444723121867-2291d1d52f94?w=500&q=80',
+					'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=500&q=80',
+					'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=500&q=80'
+				],
+				island: [
+					'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=500&q=80',
+					'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=500&q=80'
+				],
+				mountain: [
+					'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80',
+					'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=500&q=80'
+				],
+				default: [
+					'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500&q=80',
+					'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=500&q=80'
+				]
+			};
+
+			function getFallbackImage(type, index) {
+				const arr = GENERIC_IMAGES[type] || GENERIC_IMAGES.default;
+				return arr[index % arr.length];
+			}
+
+			function normalize(s) { return (s || '').toString().toLowerCase(); }
+
+			function matches(d, term, typeFilter) {
+				if (typeFilter && d.type !== typeFilter) return false;
+				term = normalize(term);
+				if (!term) return true;
+				if (normalize(d.name).includes(term)) return true;
+				if (normalize(d.country).includes(term)) return true;
+				if (normalize(d.description || '').includes(term)) return true;
+				if (normalize(d.views || '').includes(term)) return true; // Search views too
+				if (d.aliases && d.aliases.join(' ').toLowerCase().includes(term)) return true;
+				return false;
+			}
+
+			function renderSlice() {
+				const slice = filtered.slice(0, visible);
+				resultsEl.innerHTML = '';
+				slice.forEach((d, index) => {
+					const typeDisplay = d.type ? d.type.replace('_', ' ') : 'Dest';
+
+					// Determine Image
+					let imgUrl = d.image;
+					if (!imgUrl) {
+						// Use generic fallback cycling based on index
+						imgUrl = getFallbackImage(d.type, index);
+					}
+
+					// Card HTML
+					const li = document.createElement('li');
+					li.className = 'result-item';
+					li.onclick = function () {
+						// Simple interaction - maybe expand or show simple modal in future?
+						// For now just consistent behavior
+					};
+
+					li.innerHTML = `
+                        <div class="result-img-wrapper">
+                            <img src="${imgUrl}" alt="${d.name}" class="result-img" loading="lazy">
+                        </div>
+                        <div class="result-content">
+                            <div class="result-header">
+                                <div>
+                                    <h3 class="result-title">${d.name}</h3>
+                                    <span class="result-country">${d.country}</span>
+                                </div>
+                                <span class="result-badge">${typeDisplay}</span>
+                            </div>
+                            <div class="result-desc">
+                                ${d.views || d.description || 'Experience the beauty and culture of ' + d.name + '. A perfect destination for your next adventure.'}
+                            </div>
+                        </div>
+                    `;
+					resultsEl.appendChild(li);
+				});
+				resultCount.textContent = `${filtered.length} destination${filtered.length === 1 ? '' : 's'} found`;
+				loadMoreBtn.style.display = (visible < filtered.length) ? 'inline-block' : 'none';
+			}
+
+			function doSearch() {
+				const term = searchInput.value.trim();
+				const typeFilter = filterType.value;
+				filtered = (typeof DESTINATIONS !== 'undefined' ? DESTINATIONS : []).filter(d => matches(d, term, typeFilter));
+				visible = Math.min(PAGE, filtered.length);
+				renderSlice();
+			}
+
+			let timer = null;
+			searchInput.addEventListener('input', () => {
+				clearTimeout(timer);
+				timer = setTimeout(doSearch, 180);
+			});
+			filterType.addEventListener('change', doSearch);
+
+			loadMoreBtn.addEventListener('click', () => {
+				visible = Math.min(filtered.length, visible + PAGE);
+				renderSlice();
+			});
+
+			if (typeof DESTINATIONS !== 'undefined') {
+				resultCount.textContent = `${DESTINATIONS.length} destinations loaded`;
+				filtered = DESTINATIONS.slice();
+				visible = Math.min(PAGE, filtered.length);
+				renderSlice();
+			} else {
+				resultCount.textContent = 'No data loaded';
+			}
+		})();
+	</script>
+</body>
+
+</html>

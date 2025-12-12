@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bishnoi Travels | Compare & Save</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <style>
+        /* --- THEME COLORS --- */
+        :root {
+            --christmas-red: #C41E3A;
+            --pine-green: #165B33;
+            --snow-white: #ffffff;
+            --gold: #FFD700;
+            --bg-color: #F0F4F8;
+            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@300;400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: var(--christmas-red);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Auth buttons handled by auth.css/js now, but keeping legacy classes if needed for overrides */
+        .login-btn {
+            background: var(--pine-green);
+            color: white;
+            border: 2px solid var(--gold);
+            padding: 8px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #114626;
+            transform: scale(1.05);
+        }
+
+        /* --- TASKBAR / MENU --- */
+        .taskbar {
+            background: var(--pine-green);
+            padding: 0;
+            display: flex;
+            align-items: stretch;
+            border-bottom: 3px solid var(--gold);
+            display: none;
+            /* Hidden by default, shown by auth.js */
+        }
+
+        .taskbar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 500;
+        }
+
+        .taskbar a:hover {
+            background: var(--christmas-red);
+            padding-left: 30px;
+        }
+
+        .taskbar a:last-child {
+            border-right: none;
+        }
+
+        /* --- HERO & SEARCH ENGINE --- */
+        .search-hero {
+            background: linear-gradient(rgba(22, 91, 51, 0.8), rgba(22, 91, 51, 0.8)), url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .search-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        .search-box {
+            background: white;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--gold);
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 180px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .search-btn {
+            background: var(--christmas-red);
+            color: white;
+            border: none;
+            padding: 0 40px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 24px;
+            /* align with inputs */
+        }
+
+        .search-btn:hover {
+            background: #a01830;
+        }
+
+        /* --- RESULTS SECTION (Initially Hidden) --- */
+        #results-section {
+            display: none;
+            /* Hidden until search */
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--pine-green);
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Best Deal Highlight */
+        .best-deal {
+            border-left: 5px solid var(--gold);
+            background: #fffcf0;
+        }
+
+        .best-deal-badge {
+            background: var(--christmas-red);
+            color: white;
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            border-radius: 10px;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+        }
+
+        /* Fake Logos Styles */
+        .site-logo {
+            width: 120px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .logo-booking {
+            background: #003580;
+        }
+
+        /* Booking Blue */
+        .logo-expedia {
+            background: #FFD700;
+            color: #003580;
+        }
+
+        /* Expedia Yellow */
+        .logo-agoda {
+            background: #333;
+        }
+
+        .logo-trip {
+            background: #00af87;
+        }
+
+        .trip-details h3 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .trip-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .price-area {
+            text-align: right;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--pine-green);
+        }
+
+        .visit-btn {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 8px 20px;
+            background: var(--christmas-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .visit-btn:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* --- TRAVEL SUGGESTIONS / TIPS --- */
+        .tips-section {
+            padding: 50px 10%;
+            background: white;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .tip-card {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid var(--pine-green);
+        }
+
+        .tip-card i {
+            font-size: 2rem;
+            color: var(--christmas-red);
+            margin-bottom: 10px;
+        }
+
+        /* --- GALLERY --- */
+        .gallery-section {
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        .gallery-scroller {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 20px;
+        }
+
+        .gallery-img {
+            min-width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* --- LOADING SPINNER --- */
+        .loader {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid var(--christmas-red);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 50px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .taskbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .taskbar a {
+                padding: 10px 20px;
+                width: 100%;
+                text-align: left;
+            }
+
+            .search-hero {
+                padding: 60px 20px;
+            }
+
+            .search-hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-box {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .input-group {
+                width: 100%;
+            }
+
+            .search-btn {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .comparison-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .price-area {
+                text-align: left;
+                width: 100%;
+            }
+
+            .price {
+                font-size: 1.5rem;
+            }
+
+            .visit-btn {
+                width: 100%;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- RED NAVBAR with Login/Logout -->
+    <nav>
+        <div class="logo"> Bishnoi Travels</div>
+        <!-- Auth Container injected by auth.js -->
+    </nav>
+
+    <!-- TASKBAR / MENU -->
+    <div class="taskbar">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="destinations.html"><i class="fas fa-map-marker-alt"></i> Destinations</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    </div>
+
+    <!-- MAIN CONTENT (Protected by auth.js) -->
+    <div id="mainContent">
+        <section class="search-hero">
+            <h1>Find the Best Christmas Deals</h1>
+            <p style="margin-bottom: 30px; font-size: 1.2rem;">Compare prices from top booking sites in one click.</p>
+
+            <form class="search-box" onsubmit="performSearch(event)">
+                <div class="input-group">
+                    <label>Destination</label>
+                    <input type="text" id="destination" placeholder="e.g. Goa, Paris, Manali" required>
+                </div>
+                <div class="input-group">
+                    <label>Check-in</label>
+                    <input type="date" required>
+                </div>
+                <div class="input-group">
+                    <label>Check-out</label>
+                    <input type="date" required>
+                </div>
+                <div class="input-group">
+                    <label>Guests</label>
+                    <input type="number" min="1" value="2">
+                </div>
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+        </section>
+
+        <div id="loader" class="loader"></div>
+
+        <section id="results-section">
+            <h2 class="results-header" id="results-title">Comparison for Your Trip</h2>
+
+            <div class="comparison-card best-deal" style="position: relative;">
+                <div class="best-deal-badge">CHEAPEST DEAL</div>
+                <div class="site-logo logo-booking">Booking</div>
+                <div class="trip-details">
+                    <h3>Standard Double Room</h3>
+                    <p>Breakfast Included • Free Cancellation</p>
+                </div>
+                <div class="price-area">
+                    <div class="price" id="price1">₹0</div>
+                    <a href="https://www.booking.com" target="_blank" class="visit-btn">Visit Website <i
+                            class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <div class="site-logo logo-expedia">Expedia</div>
+                <div class="trip-details">
+                    <h3>Standard Double Room</h3>
+                    <p>Flight + Hotel Bundle Option</p>
+                </div>
+                <div class="price-area">
+                    <div class="price" id="price2">₹0</div>
+                    <a href="https://www.expedia.com" target="_blank" class="visit-btn">Visit Website <i
+                            class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <div class="site-logo logo-agoda">Agoda</div>
+                <div class="trip-details">
+                    <h3>Deluxe King Room</h3>
+                    <p>Non-refundable</p>
+                </div>
+                <div class="price-area">
+                    <div class="price" id="price3">₹0</div>
+                    <a href="https://www.agoda.com" target="_blank" class="visit-btn">Visit Website <i
+                            class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <div class="site-logo logo-trip">Trip.com</div>
+                <div class="trip-details">
+                    <h3>Standard Room</h3>
+                    <p>Pay at Hotel available</p>
+                </div>
+                <div class="price-area">
+                    <div class="price" id="price4">₹0</div>
+                    <a href="https://www.trip.com" target="_blank" class="visit-btn">Visit Website <i
+                            class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tips-section">
+            <h2 style="text-align: center; color: var(--pine-green);">Travel Suggestions & Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-snowflake"></i>
+                    <h4>Winter Packing</h4>
+                    <p>"Always pack one more layer than you think you need. Thermal socks are a lifesaver in December!"
+                        - <em>Rajesh, Traveler</em></p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-plane-departure"></i>
+                    <h4>Flight Hacks</h4>
+                    <p>"Clear your browser cookies before searching for flights to avoid dynamic pricing hikes." -
+                        <em>abhishek, Digital Nomad</em></p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Safety First</h4>
+                    <p>"Send your itinerary to a family member and keep digital copies of your passport." - <em>Bishnoi
+                            Safety Team</em></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <h2 style="color: var(--pine-green); margin-bottom: 20px;">Destinations Gallery</h2>
+            <div class="gallery-scroller">
+                <img src="https://i.pinimg.com/originals/84/ed/16/84ed165239f3e217d6ffb72a266d15a4.jpg"
+                    class="gallery-img">
+                <img src="https://www.holidify.com/images/cmsuploads/compressed/fsdfdasf_20181023105520.jpg"
+                    class="gallery-img">
+                <img src="https://www.tripsavvy.com/thmb/grkLiJvNbcCK_3vqnMOGArUJI5w=/3865x2576/filters:fill(auto,1)/christmas-decorations-and-radio-city-at-night-531367601-58fc99c85f9b581d595afea5.jpg"
+                    class="gallery-img">
+                <img src="https://static.wixstatic.com/media/692ae9_c5e9aabd920240dda4bcbdd9de46efff~mv2.jpg/v1/fill/w_1000,h_667,al_c,q_90,usm_0.66_1.00_0.01/692ae9_c5e9aabd920240dda4bcbdd9de46efff~mv2.jpg"
+                    class="gallery-img">
+                <img src="https://www.revv.co.in/blogs/wp-content/uploads/2020/05/Road-trips-to-Rajasthan.jpg"
+                    class="gallery-img">
+                <img src="https://heritagerajasthantourism.com/images/package1.jpg" class="gallery-img">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.GrUQCheW-CxYzFNR0mTDnwHaE8?pid=Api&P=0&h=180"
+                    class="gallery-img">
+                <img src="https://www.fabhotels.com/blog/wp-content/uploads/2019/09/Places-to-visit-in-South-India_600-1280x720.jpg"
+                    class="gallery-img">
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/index.js"></script>
+</body>
+
+</html>

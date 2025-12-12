@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Bishnoi Travels</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <style>
+        :root {
+            --christmas-red: #C41E3A;
+            --pine-green: #165B33;
+            --snow-white: #ffffff;
+            --gold: #FFD700;
+            --bg-color: #F0F4F8;
+            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@300;400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        nav {
+            background: var(--christmas-red);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-btn {
+            background: var(--pine-green);
+            color: white;
+            border: 2px solid var(--gold);
+            padding: 8px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #114626;
+            transform: scale(1.05);
+        }
+
+        .taskbar {
+            background: var(--pine-green);
+            padding: 0;
+            display: flex;
+            align-items: stretch;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .taskbar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 500;
+        }
+
+        .taskbar a:hover {
+            background: var(--christmas-red);
+            padding-left: 30px;
+        }
+
+        .taskbar a:last-child {
+            border-right: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .faq-header h2 {
+            color: var(--pine-green);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            border-left: 4px solid var(--christmas-red);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--pine-green);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--christmas-red);
+            transition: 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo"><i class="fas fa-tree"></i> Bishnoi Travels</div>
+        <!-- Auth injected here -->
+    </nav>
+
+    <div class="taskbar">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    </div>
+
+    <div class="container">
+        <div class="faq-header">
+            <h2>Frequently Asked Questions</h2>
+            <p style="color: #666; font-size: 1.1rem;">Find answers to common questions about Bishnoi Travels</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                How does Bishnoi Travels work?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Bishnoi Travels compares prices from multiple booking websites like Booking.com, Expedia, Agoda, and
+                Trip.com. Simply enter your travel details (destination, dates, number of guests) and we'll show you the
+                best available deals across all platforms in one place.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                Is it free to use Bishnoi Travels?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Yes! Bishnoi Travels is completely free to use. We earn commissions from our partner booking sites, so
+                there's no charge for our comparison service. You pay the same price whether you book through our site
+                or directly on the booking platform.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                Why are prices different on different websites?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Hotel prices vary across booking platforms due to different inventory, promotional offers, and
+                partnership agreements. Some sites may offer exclusive deals or packages. This is why comparing prices
+                is so important to find the best deal for your trip.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                What payment methods are accepted?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Payment methods depend on the booking site you choose. Most accept credit cards, debit cards, PayPal,
+                and various other payment options. You'll see all available payment methods when you proceed to book on
+                the selected platform.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                Can I cancel or modify my booking?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Cancellation and modification policies depend on the specific hotel and booking site. When you see the
+                comparison results, each option shows details about cancellation policies. Make sure to read these
+                carefully before booking. You'll manage your booking directly through the booking site where you made
+                the reservation.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                Is my personal information secure?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Your security is our priority. We don't store sensitive payment information. When you proceed to book,
+                you'll be taken directly to the booking site's secure checkout. All major booking platforms use
+                industry-standard SSL encryption to protect your data.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                How can I contact customer support?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                You can reach our support team via email at support@bishnoi.com, phone at +1-800-TRAVEL-99, or through
+                our live chat (9 AM - 10 PM EST). For questions about a specific booking, contact the booking site
+                directly as they handle all reservations.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                Are there any hidden fees?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                No hidden fees! The price you see in our comparison is the price you'll pay. Any taxes or fees are added
+                transparently by the booking platform during checkout. We recommend reading the full price breakdown
+                before finalizing your reservation.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFAQ(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+    <script src="assets/js/auth.js"></script>
+</body>
+
+</html>

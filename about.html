@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Bishnoi Travels</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <style>
+    :root {
+      --christmas-red: #C41E3A;
+      --pine-green: #165B33;
+      --snow-white: #ffffff;
+      --gold: #FFD700;
+      --bg-color: #F0F4F8;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@300;400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: #333;
+    }
+
+    h1,
+    h2 {
+      font-family: 'Mountains of Christmas', cursive;
+    }
+
+    nav {
+      background: var(--christmas-red);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .login-btn {
+      background: var(--pine-green);
+      color: white;
+      border: 2px solid var(--gold);
+      padding: 8px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #114626;
+      transform: scale(1.05);
+    }
+
+    .taskbar {
+      background: var(--pine-green);
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .taskbar a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 500;
+    }
+
+    .taskbar a:hover {
+      background: var(--christmas-red);
+      padding-left: 30px;
+    }
+
+    .taskbar a:last-child {
+      border-right: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .about-section {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 30px;
+    }
+
+    .about-section h2 {
+      color: var(--pine-green);
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .about-section p {
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .team-card {
+      background: var(--bg-color);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      border-top: 4px solid var(--christmas-red);
+    }
+
+    .team-card h4 {
+      color: var(--pine-green);
+      margin: 15px 0 5px;
+    }
+
+    .team-card p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo"><i class="fas fa-tree"></i> Bishnoi Travels</div>
+    <!-- Auth container will be injected here -->
+  </nav>
+
+  <div class="taskbar">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="destinations.html"><i class="fas fa-map-marker-alt"></i> Destinations</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+    <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+  </div>
+
+  <div class="container">
+    <div class="about-section">
+      <h2>About Bishnoi Travels</h2>
+      <p>Welcome to Bishnoi Travels, your ultimate destination for finding the best travel deals! Founded with a passion
+        for making travel accessible and affordable, we compare prices across the world's leading booking platforms so
+        you don't have to.</p>
+      <p>Our mission is simple: help travelers save money and find the perfect accommodations for their adventures.
+        Whether you're planning a weekend getaway or an extended holiday, Bishnoi Travels makes it easy to compare and
+        book.</p>
+    </div>
+
+    <div class="about-section">
+      <h2>Why Choose Us?</h2>
+      <ul style="margin-left: 20px; line-height: 2;">
+        <li>Compare prices from multiple booking sites instantly</li>
+        <li>Save time and money on your travel bookings</li>
+        <li>24/7 customer support for peace of mind</li>
+        <li>Verified reviews and ratings from real travelers</li>
+        <li>Special deals and exclusive offers for our members</li>
+        <li>Secure and safe booking experience</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h2>Our Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--pine-green);"></i>
+          <h4>Rajesh Bishnoi</h4>
+          <p>Founder & CEO</p>
+        </div>
+        <div class="team-card">
+          <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--pine-green);"></i>
+          <h4>Abhishek Dubey</h4>
+          <p>Head of Operations</p>
+        </div>
+        <div class="team-card">
+          <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--pine-green);"></i>
+          <h4>Aryan Sharma</h4>
+          <p>Customer Success Manager</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/auth.js"></script>
+</body>
+
+</html>
